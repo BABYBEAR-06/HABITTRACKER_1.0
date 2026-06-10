@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta principal verde relajante -->
+    <color name="green_primary">#1D9E75</color>
+    <color name="green_dark">#085041</color>
+    <color name="green_medium">#0F6E56</color>
+    <color name="green_light">#E1F5EE</color>
+    <color name="green_accent">#9FE1CB</color>
+
+    <!-- Fondos -->
+    <color name="background_light">#F0F7F4</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- Textos -->
+    <color name="text_primary">#2C2C2A</color>
+    <color name="text_secondary">#888780</color>
+    <color name="gray_medium">#888780</color>
+
+    <!-- UI -->
+    <color name="divider_color">#D3D1C7</color>
+    <color name="hint_bg">#E1F5EE</color>
+    <color name="hint_border">#9FE1CB</color>
+
+    <!-- Estado error -->
+    <color name="error_color">#E24B4A</color>
+    <!-- Botón de Crisis -->
+    <color name="crisis_red">#C62828</color>
+    <color name="crisis_red_dark">#B71C1C</color>
+    <color name="crisis_red_ripple">#80B71C1C</color>
+
+    <!-- Botón Distracción — usa tu verde primario existente -->
+    <color name="distraction_teal">#0F6E56</color>
+    <color name="distraction_teal_light">#E1F5EE</color>
+    <!-- Textos sobre fondos de botones de acción -->
+    <color name="crisis_btn_text">#FFFFFF</color>
+    <color name="distraction_btn_text">#085041</color>   <!-- green_dark sobre fondo claro -->
+    <color name="family_btn_text">#085041</color>
+
+    <!-- Tarjetas y superficies -->
+    <color name="card_title">#2C2C2A</color>             <!-- text_primary -->
+    <color name="card_subtitle">#444441</color>          <!-- más oscuro que text_secondary -->
+    <color name="streak_number">#085041</color>          <!-- green_dark para el número grande -->
+    <color name="section_title">#2C2C2A</color>
+
+    <!-- Chips de ánimo -->
+    <color name="chip_text_selected">#085041</color>
+    <color name="chip_bg_selected">#9FE1CB</color>
+
+    <!-- Descripciones bajo los botones -->
+    <color name="btn_description">#5F5E5A</color>        <!-- gris oscuro legible -->
+</resources>

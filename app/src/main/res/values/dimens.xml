@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/values/dimens.xml
+    Dimensiones globales del proyecto HabitGuard.
+    Crear este archivo en: app/src/main/res/values/dimens.xml
+-->
+<resources>
+
+    <!-- Chip "+ Agregar": grosor del borde verde -->
+    <dimen name="chip_stroke_width">1.5dp</dimen>
+
+    <!-- Espaciados generales -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+
+    <!-- Cards -->
+    <dimen name="card_corner_radius">18dp</dimen>
+    <dimen name="card_elevation">0dp</dimen>
+
+    <!-- Texto -->
+    <dimen name="text_title">24sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_caption">11sp</dimen>
+
+</resources>

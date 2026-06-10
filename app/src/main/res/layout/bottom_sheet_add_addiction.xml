@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/bottom_sheet_add_addiction.xml
+    Layout del BottomSheet para agregar una nueva adicción al perfil.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:paddingBottom="32dp">
+
+    <!-- Handle visual del BottomSheet -->
+    <View
+        android:layout_width="36dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="20dp"
+        android:background="@color/gray_medium"
+        android:backgroundTint="@color/gray_medium" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Agregar hábito"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Selecciona uno para añadirlo a tu panel"
+        android:textColor="@color/gray_medium"
+        android:textSize="13sp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Mensaje cuando el usuario ya tiene todas las adicciones (defensivo) -->
+    <TextView
+        android:id="@+id/tvNoMore"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="¡Ya estás monitoreando todos los hábitos disponibles! 🎉"
+        android:textColor="@color/green_primary"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:padding="24dp"
+        android:visibility="gone" />
+
+    <!-- Contenedor dinámico: las filas se inflan desde AddAddictionBottomSheet.java -->
+    <LinearLayout
+        android:id="@+id/containerOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Botón de confirmación: se habilita solo al seleccionar una opción -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAddHabit"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Agregar hábito"
+        android:enabled="false"
+        app:cornerRadius="12dp"
+        android:backgroundTint="@color/green_primary" />
+
+</LinearLayout>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">HabitTracker</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="accessibility_service_label">HabitGuard – Bloqueo de apps</string>
+    <string name="accessibility_service_description">Detecta qué app está en pantalla para activar el bloqueo. No lee mensajes ni datos personales.</string>
+</resources>

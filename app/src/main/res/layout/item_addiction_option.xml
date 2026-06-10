@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/item_addiction_option.xml
+    Fila de cada opción de adicción en el BottomSheet.
+    Estado normal:   fondo blanco, check invisible.
+    Estado selected: fondo verde claro, check visible.
+    El cambio de fondo lo hace AddAddictionBottomSheet.java
+    con bg_option_row_normal / bg_option_row_selected.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:padding="14dp"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_option_row_normal"
+    android:clickable="true"
+    android:focusable="true">
+
+    <!-- Emoji de la adicción -->
+    <TextView
+        android:id="@+id/tvOptionEmoji"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:gravity="center"
+        android:textSize="22sp"
+        android:background="@color/green_light"
+        android:layout_marginEnd="14dp" />
+
+    <!-- Nombre y descripción -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvOptionLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tvOptionDesc"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="@color/gray_medium" />
+
+    </LinearLayout>
+
+    <!-- Check de selección (INVISIBLE por defecto, VISIBLE al seleccionar) -->
+    <ImageView
+        android:id="@+id/ivCheckSelected"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:src="@drawable/ic_check_circle"
+        android:visibility="invisible"
+        android:layout_marginStart="10dp"
+        android:contentDescription="Seleccionado" />
+
+</LinearLayout>

@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_dashboard.xml — HabitGuard v2 (rediseño minimalista)
+    ─────────────────────────────────────────────────────────────
+    IDs preservados para DashboardActivity.java:
+      tvMotivationalDate, chipGroupAddictions, fabAddAddiction,
+      cardDynamicAlcohol, cardDynamicTabaco, cardDynamicAlimento, cardDynamicDigital,
+      tvAlcoholMoneySaved, tvAlcoholTip,
+      tvTabacoCigarettes, tvTabacoMoney, tvTabacoTip,
+      progressLungs, tvLungsStatus,
+      tvAlimentoEpisodes, btnAlimentoPlus, btnAlimentoMinus, tvAlimentoTip,
+      tvBlockStatus, tvScreenTime, btnActivateBlock,
+      chip30min, chip1h, chip3h, chipNight,
+      btnDistraction, btnFamilyMotivation,
+      tvStreakNumber, streakProgress, tvMotivationalMessage, tvGoalProgress,
+      tvNoRelapse, tvBestStreak, tvDailyQuote,
+      cardMoodCalm, cardMoodAnxious, cardMoodStrong, cardMoodTired,
+      btnCrisis, btnRegisterRelapse, btnSettings,
+      tvGreeting, tvUserAvatar, bottomNavigation,
+      shimmerMotivational, shimmerQuote
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light">
+
+    <!-- ═══════════ APP BAR ═══════════ -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/background_light"
+        app:elevation="0dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:paddingHorizontal="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvUserAvatar"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_avatar_circle"
+                    android:gravity="center"
+                    android:text="U"
+                    android:textColor="@color/white"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvGreeting"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="¡Hola!"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <!-- tvMotivationalDate: usado en loadUserProfile() -->
+                    <TextView
+                        android:id="@+id/tvMotivationalDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Hoy"
+                        android:textColor="@color/gray_medium"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/btnSettings"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_icon_btn"
+                    android:src="@drawable/ic_settings"
+                    android:contentDescription="Configuración"
+                    android:padding="10dp" />
+            </LinearLayout>
+        </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- ═══════════ SCROLL PRINCIPAL ═══════════ -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="88dp">
+
+            <!-- ── CHIPS DE ADICCIONES ── -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:scrollbars="none"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp">
+
+                <!-- chipGroupAddictions: usado en buildAddictionChips() -->
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupAddictions"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:singleSelection="true"
+                    app:selectionRequired="true"
+                    android:paddingVertical="4dp" />
+            </HorizontalScrollView>
+
+            <!-- ═══════════ HERO — RACHA ═══════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginBottom="20dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/green_accent"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="28dp"
+                    android:gravity="center">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RACHA ACTUAL"
+                        android:textColor="@color/gray_medium"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.08"
+                        android:layout_marginBottom="20dp" />
+
+                    <FrameLayout
+                        android:layout_width="160dp"
+                        android:layout_height="160dp"
+                        android:layout_gravity="center">
+
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/streakProgress"
+                            android:layout_width="160dp"
+                            android:layout_height="160dp"
+                            android:layout_gravity="center"
+                            android:progress="0"
+                            app:indicatorColor="@color/green_primary"
+                            app:trackColor="@color/green_light"
+                            app:trackThickness="10dp"
+                            app:indicatorSize="160dp"
+                            style="@style/Widget.Material3.CircularProgressIndicator" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:orientation="vertical"
+                            android:gravity="center">
+
+                            <TextView
+                                android:id="@+id/tvStreakNumber"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="0"
+                                android:textColor="@color/green_dark"
+                                android:textSize="56sp"
+                                android:textStyle="bold"
+                                android:includeFontPadding="false" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="días"
+                                android:textColor="@color/gray_medium"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <!-- shimmerMotivational: cubre tvMotivationalMessage mientras carga la IA -->
+                    <com.facebook.shimmer.ShimmerFrameLayout
+                        android:id="@+id/shimmerMotivational"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:visibility="gone"
+                        app:shimmer_duration="1000">
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:gravity="center">
+                            <View android:layout_width="180dp" android:layout_height="14dp"
+                                android:background="#E0E0E0" android:layout_marginBottom="6dp" />
+                            <View android:layout_width="120dp" android:layout_height="14dp"
+                                android:background="#E0E0E0" />
+                        </LinearLayout>
+                    </com.facebook.shimmer.ShimmerFrameLayout>
+
+                    <TextView
+                        android:id="@+id/tvMotivationalMessage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="¡Hoy es un gran día para comenzar!"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp"
+                        android:gravity="center"
+                        android:layout_marginTop="20dp"
+                        android:paddingHorizontal="8dp" />
+
+                    <View
+                        android:layout_width="48dp"
+                        android:layout_height="2dp"
+                        android:background="@color/green_light"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp" />
+
+                    <TextView
+                        android:id="@+id/tvGoalProgress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Meta: 0 / 30 días"
+                        android:textColor="@color/green_primary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══════════ ESTADO DE ÁNIMO ═══════════ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginBottom="12dp"
+                android:text="¿Cómo te sientes?"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:layout_marginBottom="24dp"
+                android:gravity="center">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardMoodCalm"
+                    android:layout_width="0dp" android:layout_height="64dp"
+                    android:layout_weight="1" android:layout_marginHorizontal="4dp"
+                    android:clickable="true" android:focusable="true"
+                    app:cardBackgroundColor="@color/white" app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp" app:strokeColor="@color/green_accent"
+                    app:strokeWidth="1.5dp">
+                    <LinearLayout android:layout_width="match_parent"
+                        android:layout_height="match_parent" android:gravity="center"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="😌" android:textSize="22sp" />
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="Calma"
+                            android:textColor="@color/text_secondary" android:textSize="9sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardMoodAnxious"
+                    android:layout_width="0dp" android:layout_height="64dp"
+                    android:layout_weight="1" android:layout_marginHorizontal="4dp"
+                    android:clickable="true" android:focusable="true"
+                    app:cardBackgroundColor="@color/white" app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp" app:strokeColor="@color/green_accent"
+                    app:strokeWidth="1.5dp">
+                    <LinearLayout android:layout_width="match_parent"
+                        android:layout_height="match_parent" android:gravity="center"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="😰" android:textSize="22sp" />
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="Ansioso"
+                            android:textColor="@color/text_secondary" android:textSize="9sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardMoodStrong"
+                    android:layout_width="0dp" android:layout_height="64dp"
+                    android:layout_weight="1" android:layout_marginHorizontal="4dp"
+                    android:clickable="true" android:focusable="true"
+                    app:cardBackgroundColor="@color/white" app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp" app:strokeColor="@color/green_accent"
+                    app:strokeWidth="1.5dp">
+                    <LinearLayout android:layout_width="match_parent"
+                        android:layout_height="match_parent" android:gravity="center"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="💪" android:textSize="22sp" />
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="Fuerte"
+                            android:textColor="@color/text_secondary" android:textSize="9sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardMoodTired"
+                    android:layout_width="0dp" android:layout_height="64dp"
+                    android:layout_weight="1" android:layout_marginHorizontal="4dp"
+                    android:clickable="true" android:focusable="true"
+                    app:cardBackgroundColor="@color/white" app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp" app:strokeColor="@color/green_accent"
+                    app:strokeWidth="1.5dp">
+                    <LinearLayout android:layout_width="match_parent"
+                        android:layout_height="match_parent" android:gravity="center"
+                        android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="😴" android:textSize="22sp" />
+                        <TextView android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="Cansado"
+                            android:textColor="@color/text_secondary" android:textSize="9sp"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- ═══════════ STATS RÁPIDAS ═══════════ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="20dp"
+                android:layout_marginBottom="20dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginEnd="8dp"
+                    app:cardBackgroundColor="@color/green_light" app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp" app:strokeColor="@color/green_accent" app:strokeWidth="1dp">
+                    <LinearLayout android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="SIN RECAÍDAS" android:textColor="@color/green_dark"
+                            android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.06" />
+                        <TextView android:id="@+id/tvNoRelapse" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0%"
+                            android:textColor="@color/green_dark" android:textSize="26sp"
+                            android:textStyle="bold" android:includeFontPadding="false" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="este mes" android:textColor="@color/green_primary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/green_light" app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp" app:strokeColor="@color/green_accent" app:strokeWidth="1dp">
+                    <LinearLayout android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:orientation="vertical"
+                        android:padding="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="MEJOR RACHA" android:textColor="@color/green_dark"
+                            android:textSize="10sp" android:textStyle="bold" android:letterSpacing="0.06" />
+                        <TextView android:id="@+id/tvBestStreak" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="0"
+                            android:textColor="@color/green_dark" android:textSize="26sp"
+                            android:textStyle="bold" android:includeFontPadding="false" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="días consecutivos" android:textColor="@color/green_primary"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- ═══════════════════════════════════════════════
+                 SECCIÓN DINÁMICA — visibility=gone por defecto
+                 DashboardActivity las muestra según el chip
+                 ═══════════════════════════════════════════ -->
+
+            <!-- CARD DINÁMICA: ALCOHOL -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardDynamicAlcohol"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp" android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="20dp"
+                app:cardElevation="0dp" app:strokeColor="#BBDEFB" app:strokeWidth="1dp">
+
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🍺  Apoyo para hoy" android:textColor="@color/text_primary"
+                        android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="14dp" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:background="#F1F8E9" android:padding="12dp" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="💰" android:textSize="20sp" android:layout_marginEnd="10dp" />
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Dinero ahorrado" android:textColor="@color/gray_medium"
+                                android:textSize="11sp" />
+                            <TextView android:id="@+id/tvAlcoholMoneySaved"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="$0.00" android:textColor="@color/green_dark"
+                                android:textSize="22sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Consejo de hoy" android:textColor="@color/gray_medium"
+                        android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
+                    <TextView android:id="@+id/tvAlcoholTip"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Cuando sientas el antojo, espera 15 minutos."
+                        android:textColor="@color/text_primary" android:textSize="13sp"
+                        android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CARD DINÁMICA: TABACO -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardDynamicTabaco"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp" android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="20dp"
+                app:cardElevation="0dp" app:strokeColor="@color/green_accent" app:strokeWidth="1dp">
+
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🚬  Tu recuperación" android:textColor="@color/text_primary"
+                        android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="14dp" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:weightSum="2"
+                        android:layout_marginBottom="14dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical"
+                            android:background="#F1F8E9" android:padding="12dp" android:layout_marginEnd="6dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="🚭 Cigarros evitados" android:textColor="@color/gray_medium"
+                                android:textSize="11sp" />
+                            <TextView android:id="@+id/tvTabacoCigarettes"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="0" android:textColor="@color/green_dark"
+                                android:textSize="28sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical"
+                            android:background="#F1F8E9" android:padding="12dp">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="💰 Dinero ahorrado" android:textColor="@color/gray_medium"
+                                android:textSize="11sp" />
+                            <TextView android:id="@+id/tvTabacoMoney"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="$0" android:textColor="@color/green_dark"
+                                android:textSize="28sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Recuperación pulmonar" android:textColor="@color/gray_medium"
+                        android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/progressLungs"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:progress="0" app:indicatorColor="@color/green_primary"
+                        app:trackColor="@color/green_light" app:trackCornerRadius="4dp"
+                        android:layout_marginBottom="4dp" />
+                    <TextView android:id="@+id/tvLungsStatus"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Continúa tu racha para ver mejoras"
+                        android:textColor="@color/gray_medium" android:textSize="11sp"
+                        android:layout_marginBottom="12dp" />
+                    <TextView android:id="@+id/tvTabacoTip"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Bebe agua fría cuando sientas el antojo."
+                        android:textColor="@color/text_primary" android:textSize="13sp"
+                        android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CARD DINÁMICA: ALIMENTACIÓN -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardDynamicAlimento"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp" android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="20dp"
+                app:cardElevation="0dp" app:strokeColor="#FFE0B2" app:strokeWidth="1dp">
+
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🍎  Alimentación consciente" android:textColor="@color/text_primary"
+                        android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="14dp" />
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:background="#FFF3E0" android:padding="12dp" android:layout_marginBottom="14dp">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Episodios de ansiedad hoy"
+                                android:textColor="@color/gray_medium" android:textSize="11sp" />
+                            <TextView android:id="@+id/tvAlimentoEpisodes"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="0" android:textColor="#E65100"
+                                android:textSize="28sp" android:textStyle="bold" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:orientation="horizontal" android:gravity="center_vertical">
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnAlimentoMinus"
+                                android:layout_width="40dp" android:layout_height="40dp"
+                                android:text="−" android:textSize="18sp" android:padding="0dp"
+                                style="@style/Widget.Material3.Button.OutlinedButton"
+                                app:cornerRadius="8dp" app:strokeColor="@color/gray_medium" />
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnAlimentoPlus"
+                                android:layout_width="40dp" android:layout_height="40dp"
+                                android:text="+" android:textSize="18sp" android:padding="0dp"
+                                android:layout_marginStart="8dp"
+                                app:backgroundTint="#FF8F00" app:cornerRadius="8dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Consejo de hoy" android:textColor="@color/gray_medium"
+                        android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="6dp" />
+                    <TextView android:id="@+id/tvAlimentoTip"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Bebe un vaso de agua y espera 10 minutos."
+                        android:textColor="@color/text_primary" android:textSize="13sp"
+                        android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CARD DINÁMICA: DIGITAL -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardDynamicDigital"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp" android:layout_marginBottom="16dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="20dp"
+                app:cardElevation="0dp" app:strokeColor="#BBDEFB" app:strokeWidth="1dp">
+
+                <LinearLayout android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="📱  Control digital"
+                            android:textColor="@color/text_primary" android:textSize="14sp"
+                            android:textStyle="bold" />
+                        <TextView android:id="@+id/tvBlockStatus"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="● Inactivo" android:textColor="@color/gray_medium"
+                            android:textSize="11sp" android:background="@drawable/bg_badge_pending"
+                            android:paddingHorizontal="10dp" android:paddingVertical="4dp" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:background="#E3F2FD" android:padding="12dp" android:layout_marginBottom="14dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="⏱️" android:textSize="20sp" android:layout_marginEnd="10dp" />
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="Tiempo en pantalla hoy"
+                                android:textColor="@color/gray_medium" android:textSize="11sp" />
+                            <TextView android:id="@+id/tvScreenTime"
+                                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:text="0h 0min" android:textColor="#1565C0"
+                                android:textSize="22sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Bloquear apps ahora" android:textColor="@color/gray_medium"
+                        android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="8dp" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroupBlockDuration"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        app:singleSelection="true" android:layout_marginBottom="12dp">
+                        <com.google.android.material.chip.Chip android:id="@+id/chip30min"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="30 min" style="@style/Widget.Material3.Chip.Filter" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chip1h"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="1 hora" style="@style/Widget.Material3.Chip.Filter" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chip3h"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="3 horas" style="@style/Widget.Material3.Chip.Filter" />
+                        <com.google.android.material.chip.Chip android:id="@+id/chipNight"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Hasta mañana" style="@style/Widget.Material3.Chip.Filter" />
+                    </com.google.android.material.chip.ChipGroup>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnActivateBlock"
+                        android:layout_width="match_parent" android:layout_height="48dp"
+                        android:text="🛡️  Activar bloqueo de redes" android:textSize="13sp"
+                        app:backgroundTint="#1565C0" app:cornerRadius="12dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══════════ HERRAMIENTAS DE APOYO ═══════════ -->
+            <TextView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="24dp" android:layout_marginTop="8dp"
+                android:layout_marginBottom="4dp" android:text="HERRAMIENTAS DE APOYO"
+                android:textColor="@color/gray_medium" android:textSize="11sp"
+                android:letterSpacing="0.08" android:textStyle="bold" />
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginHorizontal="20dp" android:background="@color/green_light"
+                android:layout_marginBottom="16dp" />
+
+            <!-- BOTÓN 1: CRISIS -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCrisis"
+                android:layout_width="match_parent" android:layout_height="64dp"
+                android:layout_marginHorizontal="20dp" android:layout_marginBottom="6dp"
+                android:text="🆘  Estoy en crisis"
+                android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"
+                app:backgroundTint="@color/crisis_red" app:cornerRadius="20dp" app:elevation="0dp" />
+
+            <!-- BOTÓN 2: DISTRACCIÓN -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDistraction"
+                android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginHorizontal="20dp" android:layout_marginBottom="6dp"
+                android:text="🎯  Necesito una distracción"
+                android:textColor="@color/green_dark" android:textSize="14sp" android:textStyle="bold"
+                app:backgroundTint="@color/green_light" app:cornerRadius="14dp"
+                app:strokeColor="@color/green_accent" app:strokeWidth="1.5dp" app:elevation="0dp" />
+
+            <!-- BOTÓN 3: FAMILIA -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp" android:layout_marginBottom="16dp"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="14dp"
+                app:cardElevation="0dp" app:strokeColor="@color/green_accent" app:strokeWidth="1dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:padding="16dp">
+                    <ImageView android:layout_width="40dp" android:layout_height="40dp"
+                        android:src="@drawable/ic_heart" android:background="@color/green_light"
+                        android:padding="8dp" android:layout_marginEnd="14dp"
+                        app:tint="@color/green_primary" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Mensaje de mi familia 💚" android:textColor="@color/green_dark"
+                            android:textSize="14sp" android:textStyle="bold" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Un recordatorio de por qué lo haces"
+                            android:textColor="@color/gray_medium" android:textSize="12sp" />
+                    </LinearLayout>
+                    <ImageView android:id="@+id/btnFamilyMotivation"
+                        android:layout_width="36dp" android:layout_height="36dp"
+                        android:src="@drawable/ic_next" android:background="@color/green_light"
+                        android:padding="8dp" android:clickable="true" android:focusable="true"
+                        app:tint="@color/green_primary" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- REGISTRAR RECAÍDA -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRegisterRelapse"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:layout_marginHorizontal="20dp" android:layout_marginBottom="20dp"
+                android:text="Registrar recaída" android:textColor="@color/gray_medium"
+                android:textSize="13sp" app:cornerRadius="14dp"
+                app:strokeColor="@color/green_accent" app:strokeWidth="1dp" />
+
+            <!-- ═══════════ FRASE DEL DÍA ═══════════ -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                app:cardBackgroundColor="@color/white" app:cardCornerRadius="18dp"
+                app:cardElevation="0dp" app:strokeColor="@color/green_accent" app:strokeWidth="1dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="16dp"
+                    android:gravity="center_vertical">
+                    <TextView android:layout_width="32dp" android:layout_height="32dp"
+                        android:text="💡" android:textSize="18sp" android:gravity="center"
+                        android:layout_marginEnd="12dp" />
+
+                    <!-- shimmerQuote: cubre tvDailyQuote mientras carga la IA -->
+                    <com.facebook.shimmer.ShimmerFrameLayout
+                        android:id="@+id/shimmerQuote"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:visibility="gone"
+                        app:shimmer_duration="1000">
+                        <LinearLayout android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:orientation="vertical">
+                            <View android:layout_width="match_parent" android:layout_height="12dp"
+                                android:background="#E0E0E0" android:layout_marginBottom="6dp" />
+                            <View android:layout_width="160dp" android:layout_height="12dp"
+                                android:background="#E0E0E0" />
+                        </LinearLayout>
+                    </com.facebook.shimmer.ShimmerFrameLayout>
+
+                    <TextView android:id="@+id/tvDailyQuote"
+                        android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Cada día sin recaída es una victoria."
+                        android:textColor="@color/text_secondary" android:textSize="13sp"
+                        android:lineSpacingExtra="2dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ═══════════ BOTTOM NAVIGATION ═══════════ -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:background="@color/white"
+        app:menu="@menu/bottom_nav_menu" app:labelVisibilityMode="labeled"
+        app:itemIconTint="@color/bottom_nav_color" app:itemTextColor="@color/bottom_nav_color"
+        app:elevation="8dp" />
+
+    <!-- ═══════════ FAB ═══════════ -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddAddiction"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end" android:layout_margin="80dp"
+        android:src="@drawable/ic_plus" android:contentDescription="Agregar adicción"
+        app:backgroundTint="@color/green_primary" app:tint="@color/white" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="28dp"
+        android:paddingBottom="40dp">
+
+        <TextView
+            android:id="@+id/textWelcome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Hola 👋"
+            android:textColor="@color/card_title"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:letterSpacing="-0.01"/>
+
+        <TextView
+            android:id="@+id/textSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="¿Cómo te sientes hoy?"
+            android:textColor="@color/card_subtitle"
+            android:textSize="15sp"/>
+
+        <!-- CARD: RACHA ACTUAL -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/divider_color"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="20dp"
+                android:gravity="center_vertical">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RACHA ACTUAL"
+                        android:textColor="@color/card_subtitle"
+                        android:textSize="11sp"
+                        android:letterSpacing="0.08"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/textStreakDays"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0 días 🔥"
+                        android:textColor="@color/streak_number"
+                        android:textSize="32sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/textCurrentHabit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hint_card"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:text="Sin seleccionar"
+                    android:textColor="@color/green_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ESTADO DE ÁNIMO -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="¿Cómo te sientes?"
+            android:textColor="@color/section_title"
+            android:textSize="16sp"
+            android:textStyle="bold"/>
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            app:singleSelection="true"
+            app:selectionRequired="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMoodVeryBad"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="😢 Muy mal"
+                android:textColor="@color/card_title"
+                android:textSize="13sp"/>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMoodBad"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="😕 Mal"
+                android:textColor="@color/card_title"
+                android:textSize="13sp"/>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMoodNeutral"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="😐 Regular"
+                android:textColor="@color/card_title"
+                android:textSize="13sp"/>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMoodGood"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🙂 Bien"
+                android:textColor="@color/card_title"
+                android:textSize="13sp"/>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipMoodVeryGood"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="😊 Muy bien"
+                android:textColor="@color/card_title"
+                android:textSize="13sp"/>
+
+        </com.google.android.material.chip.ChipGroup>
+
+        <!-- SEPARADOR -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="4dp"
+            android:text="Herramientas de apoyo"
+            android:textColor="@color/card_subtitle"
+            android:textSize="11sp"
+            android:letterSpacing="0.08"
+            android:textStyle="bold"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider_color"
+            android:layout_marginBottom="20dp"/>
+
+        <!-- BOTÓN 1: CRISIS -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCrisis"
+            android:layout_width="match_parent"
+            android:layout_height="72dp"
+            android:text="🆘  Estoy en crisis"
+            android:textColor="@color/crisis_btn_text"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.01"
+            app:backgroundTint="@color/crisis_red"
+            app:cornerRadius="24dp"
+            app:icon="@drawable/ic_urgent"
+            app:iconGravity="textStart"
+            app:iconSize="26dp"
+            app:iconTint="@color/white"
+            app:rippleColor="@color/crisis_red_dark"
+            app:elevation="4dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="18dp"
+            android:gravity="center"
+            android:text="Apoyo emocional inmediato + ejercicio de respiración"
+            android:textColor="@color/btn_description"
+            android:textSize="12sp"/>
+
+        <!-- BOTÓN 2: DISTRACCIÓN -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDistraction"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="🎯  Necesito una distracción"
+            android:textColor="@color/distraction_btn_text"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="@color/distraction_teal_light"
+            app:cornerRadius="14dp"
+            app:icon="@drawable/ic_leaf"
+            app:iconGravity="textStart"
+            app:iconSize="22dp"
+            app:iconTint="@color/green_primary"
+            app:strokeColor="@color/green_accent"
+            app:strokeWidth="1.5dp"
+            app:rippleColor="@color/green_accent"
+            app:elevation="0dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="18dp"
+            android:gravity="center"
+            android:text="Actividades rápidas para romper el antojo"
+            android:textColor="@color/btn_description"
+            android:textSize="12sp"/>
+
+        <!-- BOTÓN 3: FAMILIA -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/green_accent"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="16dp">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@drawable/ic_heart"
+                    android:background="@color/green_light"
+                    android:padding="8dp"
+                    android:layout_marginEnd="14dp"
+                    app:tint="@color/green_primary"
+                    tools:ignore="UseAppTint"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mensaje de mi familia 💚"
+                        android:textColor="@color/green_dark"
+                        android:textSize="15sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Un recordatorio personalizado de por qué lo haces"
+                        android:textColor="@color/card_subtitle"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/btnFamilyMotivation"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/ic_next"
+                    android:background="@color/green_light"
+                    android:padding="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:tint="@color/green_primary"
+                    tools:ignore="UseAppTint"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Error -->
+        <TextView
+            android:id="@+id/textDashboardStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:visibility="gone"
+            android:textColor="@color/error_color"
+            android:textSize="13sp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+</ScrollView>

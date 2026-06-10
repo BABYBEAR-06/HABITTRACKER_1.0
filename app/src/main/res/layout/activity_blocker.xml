@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_blocker.xml
+    Layout de la pantalla que aparece cuando el usuario intenta
+    abrir una app bloqueada.
+
+    UBICACIÓN: res/layout/activity_blocker.xml
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="32dp"
+    android:background="@color/white">
+
+    <!-- Ícono de escudo -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="🛡️"
+        android:textSize="64sp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- Título -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="App pausada"
+        android:textColor="@color/green_dark"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Nombre de la app bloqueada -->
+    <TextView
+        android:id="@+id/textAppName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/gray_medium"
+        android:textSize="15sp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Tiempo restante -->
+    <TextView
+        android:id="@+id/textTimeRemaining"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="@color/green_primary"
+        android:textSize="13sp"
+        android:layout_marginBottom="32dp" />
+
+    <!-- Card con frase motivacional -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="40dp"
+        app:cardBackgroundColor="@color/green_light"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <TextView
+            android:id="@+id/textMotivation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp"
+            android:text=""
+            android:textColor="@color/green_dark"
+            android:textSize="15sp"
+            android:textStyle="italic"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Botón principal: volver al inicio -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnGoBack"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Volver al inicio"
+        android:textSize="15sp"
+        android:layout_marginBottom="12dp"
+        app:cornerRadius="14dp"
+        app:backgroundTint="@color/green_primary" />
+
+    <!-- Botón secundario: 5 minutos de gracia -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnTemporaryUnlock"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="Necesito 5 minutos (registra recaída)"
+        android:textSize="13sp"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        app:cornerRadius="14dp"
+        app:strokeColor="@color/gray_medium" />
+
+</LinearLayout>

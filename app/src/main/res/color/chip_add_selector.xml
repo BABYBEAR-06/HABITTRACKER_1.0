@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    chip_add_selector.xml  →  res/color/chip_add_selector.xml
+    Fondo del chip "+ Agregar": verde claro en estado normal,
+    verde primario translúcido al presionar.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/green_primary"
+        android:state_pressed="true" />
+    <item android:color="@color/green_light" />
+</selector>

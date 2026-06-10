@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "543401903475",
+    "project_id": "habittracker-33449",
+    "storage_bucket": "habittracker-33449.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:543401903475:android:5ee64a7088f04b9b02f106",
+        "android_client_info": {
+          "package_name": "com.PUCE.habittracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhevsSjQXZZkfwMkGXxPToyWbOuPy6_ig"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
